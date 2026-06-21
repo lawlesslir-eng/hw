@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const user = Object.create({}, {
+            name: {
+                value: 'Yams',
+                writable: true,
+                configurable: false,
+                enumerable: true
+            },
+            surname: {
+                value: 'Kotovskiy',
+                writable: true,
+                configurable: false,
+                enumerable: true
+            },
+            day: {
+                get() {
+                    return new Date().getDate();
+                },
+                set(value) {},
+                enumerable: true,
+                configurable: false
+            },
+            month: {
+                get() {
+                    return new Date().getMonth() + 1;
+                },
+                set(value) {},
+                enumerable: true,
+                configurable: false
+            },
+            year: {
+                get() {
+                    return new Date().getFullYear();
+                },
+                set(value) {},
+                enumerable: true,
+                configurable: false
+            }
+        });
+
+        for (let key in user) {
+            if (user.hasOwnProperty(key)) {
+                console.log(`${key}: ${user[key]}`);
+            }
+        }
+
+        function* generate_factorial() {
+            let result = 1;
+            let current = 0;
+
+            while (true) {
+                if (current > 1) {
+                    result *= current;
+                }
+                yield result;
+                current++;
+            }
+        }
+
+        const factorial = generate_factorial();
+        console.log("0! =", factorial.next().value);
+        console.log("1! =", factorial.next().value);
+        console.log("2! =", factorial.next().value);
+        console.log("3! =", factorial.next().value);
+    </script>
+</body>
+
+</html>
